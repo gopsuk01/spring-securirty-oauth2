@@ -9,8 +9,13 @@ spring:
       client:
         registration:
           google:
+            client-id: #####################################
+            client-secret: ################################
+            client-name: Spring security oauth2
           github:
-
+            client-id: ###############################
+            client-secret: #############################
+            client-name: spring security oauth2
 
   datasource:
     driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
