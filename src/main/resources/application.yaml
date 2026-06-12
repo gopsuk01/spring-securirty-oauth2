@@ -1,0 +1,44 @@
+server:
+  port: 9099
+
+spring:
+  application:
+    name: oauth2-service
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: 1024646848337-n6p17flli67hoj9rg18s7g59dmicrvgh.apps.googleusercontent.com
+            client-secret: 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
+            client-name: Spring security oauth2
+          github:
+            client-id: Ov23lifNS6qiA60WNCYj
+            client-secret: 3da3d6f5bbfd5c32f64dc89a634f72abc1f8d821
+            client-name: spring security oauth2
+
+  datasource:
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+    url: jdbc:sqlserver://localhost:1433;databaseName=oauth-jwt;encrypt=true;trustServerCertificate=true
+    username: sa
+    password: root
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.SQLServerDialect
+
+#logging:
+#  level:
+#    root: DEBUG
+
+jwt:
+  secret: a-string-secret-at-least-256-bits-long
+
+  thymeleaf:
+    cache: false
+    prefix: classpath:/templates/
+    suffix: .html

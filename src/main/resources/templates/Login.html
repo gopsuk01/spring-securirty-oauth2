@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Sign In</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg:        #0a0a0f;
+            --surface:   #111118;
+            --border:    rgba(255,255,255,0.07);
+            --text:      #f0f0f5;
+            --muted:     #7a7a90;
+            --github:    #ffffff;
+            --google:    #4285F4;
+            --accent:    #6c63ff;
+            --glow:      rgba(108, 99, 255, 0.35);
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated background mesh */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 50% at 20% 20%, rgba(108,99,255,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 60% at 80% 80%, rgba(66,133,244,0.10) 0%, transparent 60%),
+                radial-gradient(ellipse 40% 40% at 50% 50%, rgba(255,255,255,0.02) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* Floating orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+            pointer-events: none;
+            animation: drift 12s ease-in-out infinite;
+        }
+        .orb-1 {
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(108,99,255,0.3), transparent 70%);
+            top: -100px; left: -100px;
+            animation-delay: 0s;
+        }
+        .orb-2 {
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(66,133,244,0.25), transparent 70%);
+            bottom: -80px; right: -80px;
+            animation-delay: -6s;
+        }
+
+        @keyframes drift {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33%       { transform: translate(30px, -20px) scale(1.05); }
+            66%       { transform: translate(-20px, 30px) scale(0.95); }
+        }
+
+        /* Card */
+        .card {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 420px;
+            padding: 48px 40px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            box-shadow:
+                0 0 0 1px rgba(255,255,255,0.03),
+                0 32px 80px rgba(0,0,0,0.6),
+                0 0 60px var(--glow);
+            animation: cardIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        @keyframes cardIn {
+            from { opacity: 0; transform: translateY(32px) scale(0.97); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Logo mark */
+        .logo-mark {
+            width: 48px; height: 48px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--accent), #9b8cff);
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 28px;
+            box-shadow: 0 8px 24px rgba(108,99,255,0.4);
+            animation: cardIn 0.7s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .logo-mark svg {
+            width: 24px; height: 24px;
+            fill: white;
+        }
+
+        /* Headings */
+        h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--text);
+            margin-bottom: 6px;
+            animation: cardIn 0.7s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: var(--muted);
+            font-weight: 400;
+            margin-bottom: 36px;
+            line-height: 1.5;
+            animation: cardIn 0.7s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        /* Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            animation: cardIn 0.7s 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .divider span {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        /* OAuth Buttons */
+        .btn-oauth {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: rgba(255,255,255,0.03);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .btn-oauth::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .btn-github::before {
+            background: linear-gradient(135deg, rgba(255,255,255,0.05), transparent);
+        }
+
+        .btn-google::before {
+            background: linear-gradient(135deg, rgba(66,133,244,0.1), transparent);
+        }
+
+        .btn-oauth:hover {
+            border-color: rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.06);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+        }
+
+        .btn-oauth:hover::before { opacity: 1; }
+
+        .btn-oauth:active {
+            transform: translateY(0);
+            box-shadow: none;
+        }
+
+        /* Icons inside buttons */
+        .btn-icon {
+            width: 20px; height: 20px;
+            flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .btn-github .btn-icon svg { fill: #ffffff; }
+        .btn-google .btn-icon svg { width: 18px; height: 18px; }
+
+        .btn-label {
+            flex: 1;
+            text-align: center;
+        }
+
+        .btn-arrow {
+            font-size: 16px;
+            color: var(--muted);
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .btn-oauth:hover .btn-arrow {
+            transform: translateX(3px);
+            color: var(--text);
+        }
+
+        /* Animations for buttons */
+        .btn-github { animation: cardIn 0.7s 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .btn-google  { animation: cardIn 0.7s 0.38s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+        /* Footer */
+        .footer-note {
+            margin-top: 28px;
+            font-size: 12px;
+            color: var(--muted);
+            text-align: center;
+            line-height: 1.6;
+            animation: cardIn 0.7s 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .footer-note a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .footer-note a:hover { opacity: 0.75; }
+
+        /* Error banner */
+        .error-banner {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.25);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #fca5a5;
+        }
+
+        /* Grid noise texture overlay */
+        .card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            opacity: 0.4;
+        }
+    </style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<div class="card">
+
+    <!-- Logo -->
+    <div class="logo-mark">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+    </div>
+
+    <!-- Heading -->
+    <h1>Welcome back</h1>
+    <p class="subtitle">Sign in to your account using one of<br/>your social providers below.</p>
+
+    <!-- Error message (shown when ?error=true) -->
+    <div class="error-banner" th:if="${param.error}">
+        <span>⚠</span>
+        <span>Authentication failed. Please try again.</span>
+    </div>
+
+    <div class="divider"><span>Continue with</span></div>
+
+    <!-- GitHub OAuth2 Button -->
+    <!-- Spring OAuth2 auto-registers: /oauth2/authorization/github -->
+    <a href="/oauth2/authorization/github" class="btn-oauth btn-github">
+        <span class="btn-icon">
+            <!-- GitHub logo SVG -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+        </span>
+        <span class="btn-label">Continue with GitHub</span>
+        <span class="btn-arrow">→</span>
+    </a>
+
+    <!-- Google OAuth2 Button -->
+    <!-- Spring OAuth2 auto-registers: /oauth2/authorization/google -->
+    <a href="/oauth2/authorization/google" class="btn-oauth btn-google">
+        <span class="btn-icon">
+            <!-- Google logo SVG -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+            </svg>
+        </span>
+        <span class="btn-label">Continue with Google</span>
+        <span class="btn-arrow">→</span>
+    </a>
+
+    <!-- Footer -->
+    <p class="footer-note">
+        By signing in, you agree to our
+        <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+    </p>
+
+</div>
+
+</body>
+</html>
