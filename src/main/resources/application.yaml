@@ -9,12 +9,12 @@ spring:
       client:
         registration:
           google:
-            client-id: 1024646848337-n6p17flli67hoj9rg18s7g59dmicrvgh.apps.googleusercontent.com
-            client-secret: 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
+            client-id: #####################################
+            client-secret: ################################
             client-name: Spring security oauth2
           github:
-            client-id: Ov23lifNS6qiA60WNCYj
-            client-secret: 3da3d6f5bbfd5c32f64dc89a634f72abc1f8d821
+            client-id: ###############################
+            client-secret: #############################
             client-name: spring security oauth2
 
   datasource:
